@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#01a448">
+<title>Marathon Groningen 2027 · 3:45</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f2f4f0;--card:#fff;--tx:#111411;--mu:#566055;--ln:#dfe3dc;
+  --gr:#01a448;--gd:#026b30;--ac:#026b30;--on-gr:#fff;--hero:#000;--soft:#e8f5ec;
+  --head:Oswald,"Arial Narrow","Roboto Condensed",Impact,sans-serif;
+  --body:Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#090b09;--card:#141814;--tx:#f1f4ef;--mu:#9aa498;--ln:#242a24;--ac:#3ddc84;--soft:#112218;color-scheme:dark}
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--tx);font:500 15px/1.45 var(--body);padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+h1,h2,h3{font-family:var(--head);text-transform:uppercase;margin:0;line-height:1.05}
+.tag{display:inline-block;white-space:nowrap;background:var(--gr);color:var(--on-gr);font:700 13px/1 var(--head);letter-spacing:.06em;text-transform:uppercase;padding:7px 18px 7px 12px;clip-path:polygon(0 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+/* hero */
+header{background:var(--hero);color:#fff;padding:calc(18px + env(safe-area-inset-top,0px)) 16px 0}
+header .top{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+header h1{font-size:36px;color:#fff;font-weight:700;letter-spacing:.01em}
+header h1 span{color:var(--gr);display:block}
+header .when{font:500 13px var(--body);color:#c9d0c8;margin-top:6px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:18px -16px 0;border-top:3px solid var(--gr)}
+.tiles div{padding:12px 8px 14px;text-align:center;background:#0d100d;border-right:1px solid #1d221d}
+.tiles div:last-child{border-right:0}
+.tiles b{display:block;font:700 30px/1 var(--head);color:var(--gr)}
+.tiles span{font:500 11px var(--body);color:#aab3a9;text-transform:uppercase;letter-spacing:.06em}
+main{padding:12px 12px 0;max-width:640px;margin:0 auto}
+.sec{display:none}.sec.on{display:block}
+.card{background:var(--card);border-radius:6px;padding:14px 14px;margin:10px 0;border:1px solid var(--ln)}
+.card h2{font-size:20px;color:var(--ac);margin-bottom:6px;letter-spacing:.02em}
+.mu{color:var(--mu);font-size:13px}
+.big{font:700 56px/1 var(--head);color:var(--gr)}
+.big small{font-size:22px;color:var(--tx);margin-left:6px}
+.today .big small{color:#fff}
+.today{border:0;background:var(--hero);color:#fff;padding:16px 16px 18px;border-radius:6px;position:relative;overflow:hidden}
+.today .mu{color:#b9c2b8}
+.today p{margin:10px 0 0;font-size:15px}
+.done{display:flex;gap:10px;align-items:center;background:var(--soft);color:var(--tx);border-left:4px solid var(--gr);padding:10px 12px;margin-top:12px;border-radius:0 4px 4px 0;font-size:14px}
+.today .done{background:#0f2a18;color:#e9f6ee}
+.done b{font-family:var(--head);font-size:18px;color:var(--ac);white-space:nowrap}
+.today .done b{color:#46e28a}
+.row{display:grid;grid-template-columns:58px 1fr auto;gap:10px;align-items:start;padding:10px 0;border-top:1px solid var(--ln)}
+.row:first-of-type{border-top:0}
+.row .d{font:700 18px/1 var(--head);text-transform:uppercase}
+.row .d small{display:block;font:500 12px var(--body);color:var(--mu);text-transform:none;margin-top:3px}
+.row .k{font:700 20px/1 var(--head);white-space:nowrap}
+.row.race{border-left:4px solid var(--gr);padding-left:8px;margin-left:-12px;background:linear-gradient(90deg,var(--soft),transparent 60%)}
+.row.race .t{font-weight:700}
+.row.race .lbl{display:inline-block;background:var(--gr);color:var(--on-gr);font:700 10px var(--body);letter-spacing:.08em;padding:2px 6px;border-radius:2px;margin-right:6px;vertical-align:1px}
+.row.free .t,.row.rest .t{color:var(--mu)}
+.ok{display:block;margin-top:4px;color:var(--ac);font-size:13px;font-weight:700}
+.wk{display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;min-height:44px;width:100%;background:none;border:0;color:inherit;font:inherit;text-align:left;padding:0}
+.wk h3{font-size:18px;letter-spacing:.02em}
+.wk .ph{font-size:12px;color:var(--mu);font-weight:500;margin-top:2px}
+.wk .km{font:700 18px var(--head);white-space:nowrap}
+.bar{height:6px;background:var(--ln);margin-top:8px;border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gr)}
+.cur{border-color:var(--gr);box-shadow:inset 4px 0 0 var(--gr)}
+.wb{display:none;margin-top:10px}
+.wb.open{display:block}
+.chart{display:flex;align-items:flex-end;gap:4px;height:130px;margin-top:22px;padding-bottom:0;border-bottom:2px solid var(--ln)}
+.chart div{flex:1;background:var(--ln);position:relative;min-height:2px;border-radius:2px 2px 0 0}
+.chart div.p{background:var(--gr)}
+.chart div.n{background:var(--tx);opacity:.9}
+.chart div.f{background:transparent;border:2px solid var(--gr);border-bottom:0}
+.chart span{position:absolute;top:-16px;left:-4px;right:-4px;text-align:center;font:700 10px var(--body);color:var(--mu)}
+.axis{display:flex;justify-content:space-between;font-size:11px;color:var(--mu);margin-top:6px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:12px;color:var(--mu)}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:2px;vertical-align:-1px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td{padding:9px 0;border-top:1px solid var(--ln)}
+tr:first-child td{border-top:0}
+td:last-child{text-align:right;font:700 18px var(--head)}
+.note{font-size:13px;color:var(--mu);margin:8px 0 0}
+nav{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);background:#000;padding-bottom:env(safe-area-inset-bottom,0px);border-top:3px solid var(--gr)}
+nav button{background:none;border:0;color:#aeb8ad;font:700 14px var(--head);letter-spacing:.06em;text-transform:uppercase;padding:14px 4px;min-height:52px}
+nav button.on{color:#fff;background:linear-gradient(0deg,rgba(1,164,72,.35),transparent)}
+nav button:focus-visible,.wk:focus-visible{outline:3px solid var(--gr);outline-offset:-3px}
+@media (min-width:700px){body{font-size:16px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div>
+      <h1>Mijn marathon<span>Groningen</span></h1>
+      <div class="when">Zondag 18 april 2027 · persoonlijk trainingsschema</div>
+    </div>
+    <div class="tag" aria-label="Streeftijd 3 uur 45">3:45 · 5:20/km</div>
+  </div>
+  <div class="tiles">
+    <div><b id="cdd">–</b><span>dagen te gaan</span></div>
+    <div><b id="cdw">–</b><span>weken</span></div>
+    <div><b id="cdk">–</b><span>km deze week</span></div>
+  </div>
+</header>
+<main>
+  <section class="sec on" id="s0" aria-label="Vandaag"></section>
+  <section class="sec" id="s1" aria-label="Schema"></section>
+  <section class="sec" id="s2" aria-label="Voortgang"></section>
+  <section class="sec" id="s3" aria-label="Info"></section>
+</main>
+<nav aria-label="Navigatie">
+  <button class="on" data-t="0">Vandaag</button>
+  <button data-t="1">Schema</button>
+  <button data-t="2">Voortgang</button>
+  <button data-t="3">Info</button>
+</nav>
+<script src="data.js"></script>
+<script>
+var V="V";
+var E="Rustig (5:35–6:00)";
+// [startmaandag, fase, {dagindex 0=ma: [km, tekst, wedstrijd?]}]
+var W=[
+["2026-12-07","Opbouw",{1:[9,"Fartlek: 6×2 min flink (4:45) / 2 min rustig"],3:[7,E],6:[15,"Duurloop rustig (5:40–6:00)"]}],
+["2026-12-14","Opbouw",{1:[10,"Tempo: 5 km @ 4:55, in- en uitlopen"],3:[8,E],6:[17,"Duurloop rustig"]}],
+["2026-12-21","Opbouw · Lissabon vanaf vr 25 dec",{1:[10,"Tempo: 2×15 min @ 4:55"],3:[20,"Duurloop rustig (laatste voor Lissabon)"],4:V,5:V,6:V}],
+["2026-12-28","Lissabon / herstart",{0:V,1:V,2:V,3:V,6:[12,E]}],
+["2027-01-04","Basis",{1:[10,"3×10 min @ 4:55, 2 min rust"],3:[7,E],6:[18,"Duurloop rustig"]}],
+["2027-01-11","Basis · R2R 20 km",{1:[10,"Tempo: 6 km @ 4:55"],3:[6,E],5:[20,"Road to Rotterdam 20 km (za 10:00, Stadspark), rustig (5:35). Zondag rust.",1]}],
+["2027-01-18","Herstelweek",{1:[11,"Intervallen: 6×1 km @ 4:35, 2 min rust"],3:[7,E],6:[16,"Duurloop rustig"]}],
+["2027-01-25","Opbouw",{1:[11,"Tempo: 8 km @ 4:55"],3:[7,E],6:[20,"Duurloop rustig, laatste 4 km @ 5:20"]}],
+["2027-02-01","R2R 25 km",{1:[8,"4×1 km @ 4:50, 2 min rust"],3:[4,"Heel rustig"],5:[25,"Road to Rotterdam 25 km (za 10:00): 20 km rustig, laatste 5 km @ 5:20. Zondag rust.",1]}],
+["2027-02-08","Nacht van Groningen",{1:[8,"Rustig + 4 versnellingen"],3:[5,"Heel rustig"],5:[21.1,"Nacht van Groningen halve marathon (za 13 feb, start 20:00, Grote Markt). Richttijd 1:45–1:48 (5:00–5:07/km), gelijkmatig. Zondag rust.",1]}],
+["2027-02-15","Herstel na de halve",{1:[8,"Heel rustig herstel"],3:[8,"Rustig + 4 versnellingen"],6:[20,"Duurloop rustig, laatste 6 km @ 5:20"]}],
+["2027-02-22","R2R 30 km",{1:[10,"Tempo: 6 km @ 4:55"],3:[5,"Heel rustig"],5:[30,"Road to Rotterdam 30 km (za 10:00): 20 km @ 5:35, laatste 10 km @ 5:20. Zondag rust.",1]}],
+["2027-03-01","Specifiek",{1:[13,"8 km @ 5:20 (marathontempo)"],3:[8,E],6:[22,"Duurloop met 10 km @ 5:20 in het midden"]}],
+["2027-03-08","Piekweek",{1:[12,"Tempo: 2×4 km @ 4:55"],3:[8,E],6:[28,"Duurloop: 8 km rustig, 14 km @ 5:20, rest rustig"]}],
+["2027-03-15","Herstelweek",{1:[10,"6×1 km @ 4:40, 2 min rust"],3:[7,E],6:[18,"Duurloop rustig"]}],
+["2027-03-22","R2R 30/35 km",{1:[12,"10 km @ 5:20"],3:[6,E],5:[32,"Road to Rotterdam 30/35 km (za 10:00): 20 km @ 5:35, daarna @ 5:20. Kies 35 als je je goed voelt. Zondag rust.",1]}],
+["2027-03-29","Taper",{1:[10,"5 km @ 5:20"],3:[6,E],6:[20,"Duurloop met 8 km @ 5:20"]}],
+["2027-04-05","Taper",{1:[8,"4×1 km @ 5:00"],3:[5,E],6:[14,"Duurloop rustig"]}],
+["2027-04-12","Raceweek",{1:[8,"Rustig + 5 km @ 5:20 + 4 versnellingen"],3:[4,"Heel rustig"],6:[42.2,"MARATHON GRONINGEN · 3:45 = 5:20/km",1]}]
+];
+var DN=["ma","di","wo","do","vr","za","zo"];
+var MN=["jan","feb","mrt","apr","mei","jun","jul","aug","sep","okt","nov","dec"];
+function $(id){return document.getElementById(id)}
+function pd(s){var a=s.split("-");return new Date(+a[0],+a[1]-1,+a[2])}
+function ds(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function add(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x}
+function fm(d){return d.getDate()+" "+MN[d.getMonth()]}
+function nl(n){return String(Math.round(n*10)/10).replace(".",",")}
+function planKm(w){var t=0;for(var k in w[2]){var v=w[2][k];if(v!==V)t+=v[0]}return Math.round(t)}
+function actOn(s){return ACT.filter(function(a){return a[0]===s})}
+function actKm(from,days){var t=0,f=pd(from);ACT.forEach(function(a){var d=pd(a[0]);if(d>=f&&d<add(f,days))t+=a[1]});return Math.round(t*10)/10}
+var today=new Date();today=new Date(today.getFullYear(),today.getMonth(),today.getDate());
+var RACE=pd("2027-04-18");
+var ci=0;for(var i=W.length-1;i>=0;i--){if(pd(W[i][0])<=today){ci=i;break}}
+function doneHTML(a){return a.map(function(x){return '<div class="done"><b>✓ '+nl(x[1])+' km</b><span>'+x[3]+' · '+x[2]+'/km (Strava)</span></div>'}).join("")}
+function dayHTML(w,i){
+  var d=add(pd(w[0]),i),v=w[2][i],a=actOn(ds(d)),cls="row",t,k="";
+  if(!v){cls+=" rest";t="Rust"}
+  else if(v===V){cls+=" free";t="Vrij · Lissabon"}
+  else{k=nl(v[0])+" km";t=v[1];if(v[2]){cls+=" race";t='<span class="lbl">WEDSTRIJD</span>'+t}}
+  var ok=a.map(function(x){return '<span class="ok">✓ gelopen: '+nl(x[1])+' km @ '+x[2]+'/km</span>'}).join("");
+  return '<div class="'+cls+'"><div class="d">'+DN[i]+'<small>'+fm(d)+'</small></div><div class="t">'+t+ok+'</div><div class="k">'+k+'</div></div>';
+}
+function weekHTML(w,n){
+  var p=planKm(w),a=actKm(w[0],7),pc=p?Math.min(100,a/p*100):0,open=n===ci;
+  var h='<div class="card'+(open?' cur':'')+'"><button class="wk" aria-expanded="'+open+'" data-w="'+n+'"><div><h3>Week '+(n+1)+' · '+fm(pd(w[0]))+'</h3><div class="ph">'+w[1]+'</div></div><div class="km">'+(a?nl(a)+' / ':'')+p+' km</div></button>';
+  h+='<div class="bar" role="img" aria-label="'+nl(a)+' van '+p+' km gelopen"><i style="width:'+pc+'%"></i></div><div class="wb'+(open?' open':'')+'">';
+  for(var d=0;d<7;d++)h+=dayHTML(w,d);
+  return h+'</div></div>';
+}
+function bars(items,cls){
+  var mx=0;items.forEach(function(x){if(x[1]>mx)mx=x[1]});mx=Math.max(mx,10);
+  return items.map(function(x){return '<div class="'+(x[2]||cls)+'" style="height:'+Math.max(2,x[1]/mx*100)+'%"><span>'+Math.round(x[1])+'</span></div>'}).join("");
+}
+function render(){
+  var w=W[ci],ti=Math.round((today-pd(w[0]))/864e5),tv=(ti>=0&&ti<7)?w[2][ti]:null,started=today>=pd(W[0][0]);
+  $("cdd").textContent=Math.max(0,Math.round((RACE-today)/864e5));
+  $("cdw").textContent=Math.max(0,Math.floor((RACE-today)/6048e5));
+  $("cdk").textContent=nl(actKm(w[0],7));
+  var a=actOn(ds(today)),h='<div class="card today"><span class="tag">Vandaag · '+DN[(today.getDay()+6)%7]+' '+fm(today)+'</span>';
+  if(!started){h+='<p style="margin-top:14px">Het schema begint op maandag 7 december.</p>'}
+  else if(today>RACE){h+='<div class="big" style="margin-top:12px">Gelopen</div><p>De marathon is voorbij. Goed gedaan!</p>'}
+  else if(!tv){h+='<div class="big" style="margin-top:12px">Rust</div><p class="mu">Herstel is ook training.</p>'}
+  else if(tv===V){h+='<div class="big" style="margin-top:12px">Vrij</div><p class="mu">Geniet van Lissabon.</p>'}
+  else{h+='<div class="big" style="margin-top:12px">'+nl(tv[0])+'<small>km</small></div><p>'+tv[1]+'</p>'}
+  h+=doneHTML(a)+'</div>';
+  // vooruitblik: komende trainingen
+  var up=[];
+  for(var n=ci;n<W.length&&up.length<4;n++){for(var d=0;d<7;d++){var v=W[n][2][d],dt=add(pd(W[n][0]),d);if(v&&v!==V&&dt>today&&up.length<4)up.push([dt,v])}}
+  if(up.length){h+='<div class="card"><h2>Hierna</h2>'+up.map(function(x){var v=x[1];return '<div class="row'+(v[2]?' race':'')+'"><div class="d">'+DN[(x[0].getDay()+6)%7]+'<small>'+fm(x[0])+'</small></div><div class="t">'+(v[2]?'<span class="lbl">WEDSTRIJD</span>':'')+v[1]+'</div><div class="k">'+nl(v[0])+' km</div></div>'}).join("")+'</div>'}
+  $("s0").innerHTML=h;
+  // schema
+  var s='';W.forEach(function(x,n){s+=weekHTML(x,n)});$("s1").innerHTML=s;
+  // voortgang
+  var past=HIST.map(function(x){return [x[0],x[1]]}),cur=[];
+  W.forEach(function(x,n){if(pd(x[0])<=today)cur.push([fm(pd(x[0])),actKm(x[0],7),'p'])});
+  var chart1=past.map(function(x){return [x[0],x[1],'']}).concat(cur);
+  var plan=W.map(function(x,n){return [fm(pd(x[0])),planKm(x),n===ci?'n':'f']});
+  var g='<div class="card"><h2>Kilometers per week</h2><div class="mu">Gelopen volgens Strava</div><div class="chart" role="img" aria-label="Gelopen kilometers per week">'+bars(chart1,'')+'</div><div class="axis"><span>'+chart1[0][0]+'</span><span>'+chart1[chart1.length-1][0]+'</span></div><div class="legend"><span><i style="background:var(--ln)"></i>voor het schema</span><span><i style="background:var(--gr)"></i>tijdens het schema</span></div></div>';
+  g+='<div class="card"><h2>Plan tot de marathon</h2><div class="mu">Geplande kilometers per week (de zwarte staaf is deze week)</div><div class="chart" role="img" aria-label="Geplande kilometers per week">'+bars(plan,'f')+'</div><div class="axis"><span>'+plan[0][0]+'</span><span>'+plan[plan.length-1][0]+'</span></div></div>';
+  g+='<div class="card"><h2>Plan versus gelopen</h2>';
+  W.forEach(function(x,n){if(pd(x[0])<=today){var p=planKm(x),ak=actKm(x[0],7);g+='<div style="margin-top:10px"><div class="wk" style="cursor:default"><span class="mu">Week '+(n+1)+' · '+fm(pd(x[0]))+'</span><span class="mu">'+nl(ak)+' / '+p+' km</span></div><div class="bar"><i style="width:'+Math.min(100,ak/p*100)+'%"></i></div></div>'}});
+  g+='</div><div class="card"><h2>Recente runs</h2>'+ACT.slice().reverse().map(function(x){return '<div class="row"><div class="d">'+DN[(pd(x[0]).getDay()+6)%7]+'<small>'+fm(pd(x[0]))+'</small></div><div class="t">'+x[3]+'<span class="mu" style="display:block">'+x[2]+'/km</span></div><div class="k">'+nl(x[1])+' km</div></div>'}).join("")+'<p class="note">Laatst gesynchroniseerd met Strava: '+SYNC+'. Vraag Claude om te verversen.</p></div>';
+  $("s2").innerHTML=g;
+  // info
+  $("s3").innerHTML='<div class="card"><h2>Tempo\'s</h2><table><tr><td>Rustig</td><td>5:35–6:00</td></tr><tr><td>Marathontempo</td><td>5:20</td></tr><tr><td>Tempo / drempel</td><td>4:50–4:55</td></tr><tr><td>Intervallen (1 km)</td><td>4:35–4:40</td></tr></table></div>'+
+  '<div class="card"><h2>Wedstrijden</h2><table><tr><td>Road to Rotterdam 20 km</td><td>za 16 jan</td></tr><tr><td>Road to Rotterdam 25 km</td><td>za 6 feb</td></tr><tr><td>Nacht van Groningen, halve</td><td>za 13 feb</td></tr><tr><td>Road to Rotterdam 30 km</td><td>za 27 feb</td></tr><tr><td>Road to Rotterdam 30/35 km</td><td>za 27 mrt</td></tr><tr><td>Marathon Groningen</td><td>zo 18 apr</td></tr></table><p class="note">Road to Rotterdam: Groningen Atletiek, start 10:00 in het Stadspark. Nacht van Groningen: start 20:00 op de Grote Markt. Zondag 18 april: marathon vanaf Zernikepark (starttijd van 2026 was 10:30; 2027 nog bevestigen).</p></div>'+
+  '<div class="card"><h2>Uitgangspunten</h2><p class="note" style="margin-top:0">Gebaseerd op je Strava: gemiddeld circa 35–45 km per week, halve marathon 1:40, marathon 3:36 (mei 2026, in de hitte) en 3:27 (nov 2025). Streeftijd 3:45 is dus ruim haalbaar. Maximaal drie runs per week: dinsdag (kwaliteit), donderdag (rustig) en zondag (lange duurloop). In weken met een Road to Rotterdam-training schuift de lange run naar zaterdag en is zondag rust. Lissabon: geen training van 25 t/m 31 december.</p></div>'+
+  '<p class="note" style="text-align:center">Onofficiële persoonlijke app, geïnspireerd op de kleuren van de Marathon Groningen. Niet gelieerd aan de organisatie.</p>';
+}
+render();
+document.addEventListener("click",function(e){
+  var n=e.target.closest("nav button");
+  if(n){document.querySelectorAll("nav button").forEach(function(x){x.classList.remove("on")});document.querySelectorAll(".sec").forEach(function(x){x.classList.remove("on")});n.classList.add("on");$("s"+n.dataset.t).classList.add("on");window.scrollTo(0,0);return}
+  var k=e.target.closest(".wk[data-w]");
+  if(k){var b=k.parentNode.querySelector(".wb"),o=b.classList.toggle("open");k.setAttribute("aria-expanded",o)}
+});
+if("serviceWorker" in navigator&&/^https:|^http:\/\/localhost/.test(location.href)){try{navigator.serviceWorker.register("sw.js").catch(function(){})}catch(e){}}
+</script>
+</body>
+</html>
