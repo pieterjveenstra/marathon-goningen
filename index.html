@@ -79,6 +79,17 @@ main{padding:12px 12px 0;max-width:640px;margin:0 auto}
 .chart div.f{background:transparent;border:2px solid var(--gr);border-bottom:0}
 .chart span{position:absolute;top:-16px;left:-4px;right:-4px;text-align:center;font:700 10px var(--body);color:var(--mu)}
 .axis{display:flex;justify-content:space-between;font-size:11px;color:var(--mu);margin-top:6px}
+.fit{width:100%;height:auto;display:block;margin-top:10px}
+.fit text{font:500 10px var(--body);fill:var(--mu)}
+.fit .grid{stroke:var(--ln);stroke-width:1}
+.fit .l1{fill:none;stroke:var(--gr);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.fit .l2{fill:none;stroke:var(--mu);stroke-width:1.5;stroke-dasharray:4 3;opacity:.8}
+.fit .dot{fill:var(--gr);stroke:var(--card);stroke-width:2}
+.fit .lbl{font:700 12px var(--head);fill:var(--tx)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.stats div{background:var(--soft);border-radius:4px;padding:8px 10px}
+.stats b{display:block;font:700 24px/1 var(--head);color:var(--ac)}
+.stats span{font-size:11px;color:var(--mu)}
 .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:12px;color:var(--mu)}
 .legend i{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:2px;vertical-align:-1px}
 table{width:100%;border-collapse:collapse;font-size:14px}
@@ -180,6 +191,32 @@ function bars(items,cls){
   var mx=0;items.forEach(function(x){if(x[1]>mx)mx=x[1]});mx=Math.max(mx,10);
   return items.map(function(x){return '<div class="'+(x[2]||cls)+'" style="height:'+Math.max(2,x[1]/mx*100)+'%"><span>'+Math.round(x[1])+'</span></div>'}).join("");
 }
+function fitCard(){
+  if(typeof FIT==="undefined"||!FIT.length)return "";
+  var Wd=340,H=150,pl=26,pr=14,pt=12,pb=20,t0=pd(FIT[0][0]).getTime(),t1=pd(FIT[FIT.length-1][0]).getTime();
+  var lo=1e9,hi=0;FIT.forEach(function(r){lo=Math.min(lo,r[1],r[2]);hi=Math.max(hi,r[1],r[2])});
+  lo=Math.floor(lo/20)*20;hi=Math.ceil(hi/20)*20;
+  function X(t){return pl+(t-t0)/(t1-t0)*(Wd-pl-pr)}
+  function Y(v){return pt+(hi-v)/(hi-lo)*(H-pt-pb)}
+  function path(i){return FIT.map(function(r,k){return (k?"L":"M")+X(pd(r[0]).getTime()).toFixed(1)+","+Y(r[i]).toFixed(1)}).join("")}
+  var svg='<svg class="fit" viewBox="0 0 '+Wd+' '+H+'" role="img" aria-label="Conditie sinds juni">';
+  for(var v=lo;v<=hi;v+=20)svg+='<line class="grid" x1="'+pl+'" x2="'+(Wd-pr)+'" y1="'+Y(v)+'" y2="'+Y(v)+'"/><text x="'+(pl-4)+'" y="'+(Y(v)+3)+'" text-anchor="end">'+v+'</text>';
+  [["2026-06-01","jun"],["2026-08-01","aug"],["2026-10-01","okt"],["2026-12-01","dec"]].forEach(function(m){var x=X(pd(m[0]).getTime());svg+='<text x="'+x+'" y="'+(H-5)+'" text-anchor="middle">'+m[1]+'</text>'});
+  svg+='<path class="l2" d="'+path(2)+'"/><path class="l1" d="'+path(1)+'"/>';
+  var last=FIT[FIT.length-1];
+  svg+='<circle class="dot" cx="'+X(t1)+'" cy="'+Y(last[1])+'" r="5"/><text class="lbl" x="'+(X(t1)-8)+'" y="'+(Y(last[1])-9)+'" text-anchor="end">'+Math.round(last[1])+'</text></svg>';
+  var form=Math.round(last[3]),pk=FITPEAK;
+  return '<div class="card"><h2>Conditie</h2><div class="mu">Fitness en vermoeidheid sinds juni, berekend uit je Relative Effort in Strava</div>'+svg+
+    '<div class="legend"><span><i style="background:var(--gr)"></i>fitness (±6 weken)</span><span><i style="background:var(--mu)"></i>vermoeidheid (±1 week)</span></div>'+
+    '<div class="stats"><div><b>'+Math.round(last[1])+'</b><span>fitness nu</span></div><div><b>'+Math.round(pk[1])+'</b><span>piek ('+fm(pd(pk[0]))+')</span></div><div><b>'+(form>0?"+":"")+form+'</b><span>vorm</span></div></div>'+
+    '<p class="note">Vorm = fitness min vermoeidheid. Rond 0 tot +25 ben je fris genoeg voor een goede training of wedstrijd, sterk negatief betekent dat je flink in de belasting zit. Eigen berekening: de waarden wijken af van de grafiek in Strava zelf en zijn bedoeld om het verloop te volgen. VO2max zit niet in Strava.</p></div>';
+}
+function vdotCard(){
+  if(typeof VDOT==="undefined"||!VDOT.length)return "";
+  var last=VDOT[VDOT.length-1];
+  var rows=VDOT.slice().reverse().map(function(x){return '<tr><td>'+fm(pd(x[0]))+' '+pd(x[0]).getFullYear()+' · '+x[2]+'</td><td>'+nl(x[1])+'</td></tr>'}).join("");
+  return '<div class="card"><h2>Loopniveau (VDOT)</h2><div class="big">'+Math.round(last[1])+'<small>ongeveer VO2max</small></div><p class="note">Schatting uit je beste wedstrijdresultaten (formule van Daniels), geen meting van je horloge. Stijgt als je sneller wordt, daalt tijdelijk na een slechte dag of warm weer.</p><table style="margin-top:8px">'+rows+'</table></div>';
+}
 function render(){
   var w=W[ci],ti=Math.round((today-pd(w[0]))/864e5),tv=(ti>=0&&ti<7)?w[2][ti]:null,started=today>=pd(W[0][0]);
   $("cdd").textContent=Math.max(0,Math.round((RACE-today)/864e5));
@@ -204,14 +241,14 @@ function render(){
   W.forEach(function(x,n){if(pd(x[0])<=today)cur.push([fm(pd(x[0])),actKm(x[0],7),'p'])});
   var chart1=past.map(function(x){return [x[0],x[1],'']}).concat(cur);
   var plan=W.map(function(x,n){return [fm(pd(x[0])),planKm(x),n===ci?'n':'f']});
-  var g='<div class="card"><h2>Kilometers per week</h2><div class="mu">Gelopen volgens Strava</div><div class="chart" role="img" aria-label="Gelopen kilometers per week">'+bars(chart1,'')+'</div><div class="axis"><span>'+chart1[0][0]+'</span><span>'+chart1[chart1.length-1][0]+'</span></div><div class="legend"><span><i style="background:var(--ln)"></i>voor het schema</span><span><i style="background:var(--gr)"></i>tijdens het schema</span></div></div>';
+  var g=fitCard()+'<div class="card"><h2>Kilometers per week</h2><div class="mu">Gelopen volgens Strava</div><div class="chart" role="img" aria-label="Gelopen kilometers per week">'+bars(chart1,'')+'</div><div class="axis"><span>'+chart1[0][0]+'</span><span>'+chart1[chart1.length-1][0]+'</span></div><div class="legend"><span><i style="background:var(--ln)"></i>voor het schema</span><span><i style="background:var(--gr)"></i>tijdens het schema</span></div></div>';
   g+='<div class="card"><h2>Plan tot de marathon</h2><div class="mu">Geplande kilometers per week (de zwarte staaf is deze week)</div><div class="chart" role="img" aria-label="Geplande kilometers per week">'+bars(plan,'f')+'</div><div class="axis"><span>'+plan[0][0]+'</span><span>'+plan[plan.length-1][0]+'</span></div></div>';
   g+='<div class="card"><h2>Plan versus gelopen</h2>';
   W.forEach(function(x,n){if(pd(x[0])<=today){var p=planKm(x),ak=actKm(x[0],7);g+='<div style="margin-top:10px"><div class="wk" style="cursor:default"><span class="mu">Week '+(n+1)+' · '+fm(pd(x[0]))+'</span><span class="mu">'+nl(ak)+' / '+p+' km</span></div><div class="bar"><i style="width:'+Math.min(100,ak/p*100)+'%"></i></div></div>'}});
   g+='</div><div class="card"><h2>Recente runs</h2>'+ACT.slice().reverse().map(function(x){return '<div class="row"><div class="d">'+DN[(pd(x[0]).getDay()+6)%7]+'<small>'+fm(pd(x[0]))+'</small></div><div class="t">'+x[3]+'<span class="mu" style="display:block">'+x[2]+'/km</span></div><div class="k">'+nl(x[1])+' km</div></div>'}).join("")+'<p class="note">Laatst gesynchroniseerd met Strava: '+SYNC+'. Vraag Claude om te verversen.</p></div>';
   $("s2").innerHTML=g;
   // info
-  $("s3").innerHTML='<div class="card"><h2>Tempo\'s</h2><table><tr><td>Rustig</td><td>5:35–6:00</td></tr><tr><td>Marathontempo</td><td>5:20</td></tr><tr><td>Tempo / drempel</td><td>4:50–4:55</td></tr><tr><td>Intervallen (1 km)</td><td>4:35–4:40</td></tr></table></div>'+
+  $("s3").innerHTML=vdotCard()+'<div class="card"><h2>Tempo\'s</h2><table><tr><td>Rustig</td><td>5:35–6:00</td></tr><tr><td>Marathontempo</td><td>5:20</td></tr><tr><td>Tempo / drempel</td><td>4:50–4:55</td></tr><tr><td>Intervallen (1 km)</td><td>4:35–4:40</td></tr></table></div>'+
   '<div class="card"><h2>Wedstrijden</h2><table><tr><td>Road to Rotterdam 20 km</td><td>za 16 jan</td></tr><tr><td>Road to Rotterdam 25 km</td><td>za 6 feb</td></tr><tr><td>Nacht van Groningen, halve</td><td>za 13 feb</td></tr><tr><td>Road to Rotterdam 30 km</td><td>za 27 feb</td></tr><tr><td>Road to Rotterdam 30/35 km</td><td>za 27 mrt</td></tr><tr><td>Marathon Groningen</td><td>zo 18 apr</td></tr></table><p class="note">Road to Rotterdam: Groningen Atletiek, start 10:00 in het Stadspark. Nacht van Groningen: start 20:00 op de Grote Markt. Zondag 18 april: marathon vanaf Zernikepark (starttijd van 2026 was 10:30; 2027 nog bevestigen).</p></div>'+
   '<div class="card"><h2>Uitgangspunten</h2><p class="note" style="margin-top:0">Gebaseerd op je Strava: gemiddeld circa 35–45 km per week, halve marathon 1:40, marathon 3:36 (mei 2026, in de hitte) en 3:27 (nov 2025). Streeftijd 3:45 is dus ruim haalbaar. Maximaal drie runs per week: dinsdag (kwaliteit), donderdag (rustig) en zondag (lange duurloop). In weken met een Road to Rotterdam-training schuift de lange run naar zaterdag en is zondag rust. Lissabon: geen training van 25 t/m 31 december.</p></div>'+
   '<p class="note" style="text-align:center">Onofficiële persoonlijke app, geïnspireerd op de kleuren van de Marathon Groningen. Niet gelieerd aan de organisatie.</p>';
