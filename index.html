@@ -43,6 +43,7 @@ main{padding:12px 12px 0;max-width:640px;margin:0 auto}
 .card{background:var(--card);border-radius:6px;padding:14px 14px;margin:10px 0;border:1px solid var(--ln)}
 .card h2{font-size:20px;color:var(--ac);margin-bottom:6px;letter-spacing:.02em}
 .mu{color:var(--mu);font-size:13px}
+a.sv{display:inline-block;margin-left:8px;padding:2px 7px;border-radius:3px;background:#fc4c02;color:#fff!important;font:700 11px/1.4 var(--body);text-decoration:none;vertical-align:middle;letter-spacing:.02em}
 .big{font:700 56px/1 var(--head);color:var(--gr)}
 .big small{font-size:22px;color:var(--tx);margin-left:6px}
 .today .big small{color:#fff}
@@ -171,13 +172,14 @@ function actKm(from,days){var t=0,f=pd(from);ACT.forEach(function(a){var d=pd(a[
 var today=new Date();today=new Date(today.getFullYear(),today.getMonth(),today.getDate());
 var RACE=pd("2027-04-18");
 var ci=0;for(var i=W.length-1;i>=0;i--){if(pd(W[i][0])<=today){ci=i;break}}
-function doneHTML(a){return a.map(function(x){return '<div class="done"><b>✓ '+nl(x[1])+' km</b><span>'+x[3]+' · '+x[2]+'/km (Strava)</span></div>'}).join("")}
+function sl(x){return x[4]?' <a class="sv" href="https://www.strava.com/activities/'+x[4]+'" target="_blank" rel="noopener" aria-label="Open in Strava">Strava ↗</a>':''}
+function doneHTML(a){return a.map(function(x){return '<div class="done"><b>✓ '+nl(x[1])+' km</b><span>'+x[3]+' · '+x[2]+'/km'+sl(x)+'</span></div>'}).join("")}
 function dayHTML(w,i){
   var d=add(pd(w[0]),i),v=w[2][i],a=actOn(ds(d)),cls="row",t,k="";
   if(!v){cls+=" rest";t="Rust"}
   else if(v===V){cls+=" free";t="Vrij · Lissabon"}
   else{k=nl(v[0])+" km";t=v[1];if(v[2]){cls+=" race";t='<span class="lbl">WEDSTRIJD</span>'+t}}
-  var ok=a.map(function(x){return '<span class="ok">✓ gelopen: '+nl(x[1])+' km @ '+x[2]+'/km</span>'}).join("");
+  var ok=a.map(function(x){return '<span class="ok">✓ gelopen: '+nl(x[1])+' km @ '+x[2]+'/km'+sl(x)+'</span>'}).join("");
   return '<div class="'+cls+'"><div class="d">'+DN[i]+'<small>'+fm(d)+'</small></div><div class="t">'+t+ok+'</div><div class="k">'+k+'</div></div>';
 }
 function weekHTML(w,n){
@@ -245,7 +247,7 @@ function render(){
   g+='<div class="card"><h2>Plan tot de marathon</h2><div class="mu">Geplande kilometers per week (de zwarte staaf is deze week)</div><div class="chart" role="img" aria-label="Geplande kilometers per week">'+bars(plan,'f')+'</div><div class="axis"><span>'+plan[0][0]+'</span><span>'+plan[plan.length-1][0]+'</span></div></div>';
   g+='<div class="card"><h2>Plan versus gelopen</h2>';
   W.forEach(function(x,n){if(pd(x[0])<=today){var p=planKm(x),ak=actKm(x[0],7);g+='<div style="margin-top:10px"><div class="wk" style="cursor:default"><span class="mu">Week '+(n+1)+' · '+fm(pd(x[0]))+'</span><span class="mu">'+nl(ak)+' / '+p+' km</span></div><div class="bar"><i style="width:'+Math.min(100,ak/p*100)+'%"></i></div></div>'}});
-  g+='</div><div class="card"><h2>Recente runs</h2>'+ACT.slice().reverse().map(function(x){return '<div class="row"><div class="d">'+DN[(pd(x[0]).getDay()+6)%7]+'<small>'+fm(pd(x[0]))+'</small></div><div class="t">'+x[3]+'<span class="mu" style="display:block">'+x[2]+'/km</span></div><div class="k">'+nl(x[1])+' km</div></div>'}).join("")+'<p class="note">Laatst gesynchroniseerd met Strava: '+SYNC+'. Vraag Claude om te verversen.</p></div>';
+  g+='</div><div class="card"><h2>Recente runs</h2>'+ACT.slice().reverse().map(function(x){return '<div class="row"><div class="d">'+DN[(pd(x[0]).getDay()+6)%7]+'<small>'+fm(pd(x[0]))+'</small></div><div class="t">'+x[3]+'<span class="mu" style="display:block">'+x[2]+'/km'+sl(x)+'</span></div><div class="k">'+nl(x[1])+' km</div></div>'}).join("")+'<p class="note">Laatst gesynchroniseerd met Strava: '+SYNC+'. Vraag Claude om te verversen.</p></div>';
   $("s2").innerHTML=g;
   // info
   $("s3").innerHTML=vdotCard()+'<div class="card"><h2>Tempo\'s</h2><table><tr><td>Rustig</td><td>5:35–6:00</td></tr><tr><td>Marathontempo</td><td>5:20</td></tr><tr><td>Tempo / drempel</td><td>4:50–4:55</td></tr><tr><td>Intervallen (1 km)</td><td>4:35–4:40</td></tr></table></div>'+

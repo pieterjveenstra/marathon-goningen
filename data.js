@@ -1,12 +1,12 @@
 // Strava-gegevens. Verversen = alleen dit bestand vervangen.
 // [datum, km, tempo per km, naam]
 var ACT=[
-["2026-11-30",10.72,"5:07","Namiddagloop"],
-["2026-12-02",6.05,"5:00","Kort rondje in de miezer"],
-["2026-12-03",10.32,"5:34","Rondje Hunzedal met Femke"],
-["2026-12-06",17.85,"6:38","PepernotenRun (gRunn)"],
-["2026-12-08",8.91,"5:06","Interval 7 × 500/500"],
-["2026-12-10",7.45,"5:39","Rustig standaardrondje"]
+["2026-11-30",10.72,"5:07","Namiddagloop","21177377109"],
+["2026-12-02",6.05,"5:00","Kort rondje in de miezer","21203234590"],
+["2026-12-03",10.32,"5:34","Rondje Hunzedal met Femke","21214847471"],
+["2026-12-06",17.85,"6:38","PepernotenRun (gRunn)","21247218952"],
+["2026-12-08",8.91,"5:06","Interval 7 × 500/500","21274035184"],
+["2026-12-10",7.45,"5:39","Rustig standaardrondje","21297217888"]
 ];
 var SYNC="10 dec 2026";
 // Eerdere weken (start maandag, km per week) uit Strava
