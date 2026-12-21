@@ -173,13 +173,13 @@ var today=new Date();today=new Date(today.getFullYear(),today.getMonth(),today.g
 var RACE=pd("2027-04-18");
 var ci=0;for(var i=W.length-1;i>=0;i--){if(pd(W[i][0])<=today){ci=i;break}}
 function sl(x){return x[4]?' <a class="sv" href="https://www.strava.com/activities/'+x[4]+'" target="_blank" rel="noopener" aria-label="Open in Strava">Strava ↗</a>':''}
-function doneHTML(a){return a.map(function(x){return '<div class="done"><b>✓ '+nl(x[1])+' km</b><span>'+x[3]+' · '+x[2]+'/km'+sl(x)+'</span></div>'}).join("")}
+function doneHTML(a){return a.map(function(x){return '<div class="done"><b>'+nl(x[1])+' km</b><span>'+x[3]+' · '+x[2]+'/km'+sl(x)+'</span></div>'}).join("")}
 function dayHTML(w,i){
   var d=add(pd(w[0]),i),v=w[2][i],a=actOn(ds(d)),cls="row",t,k="";
   if(!v){cls+=" rest";t="Rust"}
   else if(v===V){cls+=" free";t="Vrij · Lissabon"}
   else{k=nl(v[0])+" km";t=v[1];if(v[2]){cls+=" race";t='<span class="lbl">WEDSTRIJD</span>'+t}}
-  var ok=a.map(function(x){return '<span class="ok">✓ gelopen: '+nl(x[1])+' km @ '+x[2]+'/km'+sl(x)+'</span>'}).join("");
+  var ok=a.map(function(x){return '<span class="ok">'+x[3]+' · '+nl(x[1])+' km @ '+x[2]+'/km'+sl(x)+'</span>'}).join("");
   return '<div class="'+cls+'"><div class="d">'+DN[i]+'<small>'+fm(d)+'</small></div><div class="t">'+t+ok+'</div><div class="k">'+k+'</div></div>';
 }
 function weekHTML(w,n){
